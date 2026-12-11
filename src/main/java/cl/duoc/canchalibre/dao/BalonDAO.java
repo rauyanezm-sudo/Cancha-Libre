@@ -54,6 +54,24 @@ public class BalonDAO {
         return lista;
     }
 
+    public List<Balon> buscarPorTipo(String tipo) throws SQLException {
+        String sql = "SELECT * FROM balon WHERE tipo_balon = ? ORDER BY id ASC";
+        List<Balon> lista = new ArrayList<>();
+
+        try (Connection conn = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, tipo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearBalon(rs));
+                }
+            }
+        }
+        return lista;
+    }
+
     public boolean actualizar(Balon balon) throws SQLException {
         String sql = "UPDATE balon SET tipo_balon = ?, marca = ?, anio_fabricacion = ?, stock = ?, " +
                 "precio_base = ?, peso_gramos = ?, certificacion_oficial = ?, incluye_inflador = ?, " +
