@@ -72,5 +72,14 @@ public abstract class Balon implements Vendible {
         }
     }
 
+    public boolean hayStock() {
+        return this.stock > 0;
+    }
+
     public abstract String getTipoBalon();
+
+    @Override
+    public String toString() {
+        return "[" + getTipoBalon() + "] " + marca + " (" + anioFabricacion + ") - Stock: " + stock + " | Base: $" + precioBase;
+    }
 }
