@@ -207,6 +207,11 @@ public class RegistroBalonesController {
             double precioBase = Double.parseDouble(txtPrecioBase.getText().trim());
             int datoEspecifico = Integer.parseInt(txtDatoEspecifico.getText().trim());
 
+            if (stock < 0 || precioBase < 0) {
+                mostrarMensaje("El stock y el precio base no pueden ser negativos.", true);
+                return null;
+            }
+
             if ("BASQUET".equals(tipo)) {
                 boolean exterior = chkCertificadoOExterior.isSelected();
                 return new BalonBasquet(id, marca, anio, stock, precioBase, datoEspecifico, exterior);
