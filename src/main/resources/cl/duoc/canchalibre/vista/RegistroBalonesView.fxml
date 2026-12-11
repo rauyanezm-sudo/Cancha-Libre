@@ -23,8 +23,8 @@
             <padding>
                 <Insets top="14" right="16" bottom="10" left="16"/>
             </padding>
-            <Label text="Cancha Libre - Registro de Balones" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-            <Label text="Gestión de inventario de balones de fútbol y básquetbol" style="-fx-text-fill: #555555;"/>
+            <Label text="Cancha Libre - Registro de Balones"/>
+            <Label text="Registro de balones de fútbol y básquetbol"/>
         </VBox>
     </top>
 
@@ -89,7 +89,7 @@
                 </columns>
             </TableView>
 
-            <Label fx:id="lblMensaje" text="" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblMensaje" text=""/>
         </VBox>
     </center>
 </BorderPane>
