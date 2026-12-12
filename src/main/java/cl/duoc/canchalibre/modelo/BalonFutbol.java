@@ -57,4 +57,12 @@ public class BalonFutbol extends Balon {
         }
         return precio;
     }
+
+    @Override
+    public String toString() {
+        return super.toString() + " | Peso: " + pesoGramos + "g"
+                + (certificacionOficial ? " | Certificado Oficial" : "")
+                + (incluyeInflador ? " | Con Inflador" : "")
+                + " | Venta: $" + calcularPrecioVenta();
+    }
 }
